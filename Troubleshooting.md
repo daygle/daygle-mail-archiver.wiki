@@ -144,7 +144,7 @@ Common issues and solutions for Daygle Mail Archiver.
 
 ### ClamAV Issues
 
-See [ClamAV Virus Scanning](ClamAV-Virus-Scanning.md#troubleshooting) for virus scanning specific issues.
+See [ClamAV Virus Scanning](ClamAV-Virus-Scanning#troubleshooting) for virus scanning specific issues.
 
 ### Container Won't Start
 
@@ -301,6 +301,6 @@ docker compose exec db psql -U daygle_mail_archiver daygle_mail_archiver
 
 ## Next Steps
 
-- [Check configuration](Configuration.md)
-- [Review security notes](Security-Notes.md)
+- [Check configuration](Configuration)
+- [Review security notes](Security-Notes)
 - [Contact support via GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)
