@@ -95,7 +95,7 @@ Configure virus scanning behavior:
    - **Reject**: Do not store infected emails
    - **Log Only**: Store all emails, log detections
 
-See [ClamAV Virus Scanning](https://github.com/daygle/daygle-mail-archiver/wiki/ClamAV-Virus-Scanning) for detailed setup.
+See [ClamAV Virus Scanning](ClamAV-Virus-Scanning) for detailed setup.
 
 ## Environment Variables
 
