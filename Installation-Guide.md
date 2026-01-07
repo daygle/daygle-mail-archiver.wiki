@@ -62,7 +62,7 @@ Create your configuration file from the example:
 cp daygle_mail_archiver.conf.example daygle_mail_archiver.conf
 ```
 
-Edit `daygle_mail_archiver.conf` with your settings. See the [Configuration](Configuration.md) guide for detailed information.
+Edit `daygle_mail_archiver.conf` with your settings. See the [Configuration](Configuration) guide for detailed information.
 
 **Important:** You must change the default security values in production!
 
@@ -107,10 +107,10 @@ docker compose logs clamav
 ## Post-Installation
 
 After installation, you may want to:
-- [Set up email accounts](Email-Accounts-Setup.md) to start archiving
-- [Configure retention policies](Configuration.md#retention-policies)
-- [Set up additional users](User-Management.md)
-- [Configure ClamAV virus scanning](ClamAV-Virus-Scanning.md)
+- [Set up email accounts](Email-Accounts-Setup) to start archiving
+- [Configure retention policies](Configuration#retention-policies)
+- [Set up additional users](User-Management)
+- [Configure ClamAV virus scanning](ClamAV-Virus-Scanning)
 
 ## Updating the System
 
@@ -173,6 +173,6 @@ The Daygle Mail Archiver consists of four main components:
 
 ## Next Steps
 
-- [Configure the system](Configuration.md)
-- [Set up email accounts](Email-Accounts-Setup.md)
-- [Manage users](User-Management.md)
+- [Configure the system](Configuration)
+- [Set up email accounts](Email-Accounts-Setup)
+- [Manage users](User-Management)
