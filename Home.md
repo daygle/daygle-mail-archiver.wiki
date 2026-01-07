@@ -38,7 +38,7 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 
 - [GitHub Repository](https://github.com/daygle/daygle-mail-archiver)
 - [Report Issues](https://github.com/daygle/daygle-mail-archiver/issues)
-- [License](https://github.com/daygle/daygle-mail-archiver/blob/main/README.md#license)
+- [License](https://github.com/daygle/daygle-mail-archiver/blob/main/LICENSE)
 
 ## Support
 
@@ -46,4 +46,3 @@ For additional help or questions:
 - Check the [Troubleshooting](Troubleshooting) guide
 - Review existing [GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)
 - Create a new issue if you find a bug or need help
-
