@@ -83,7 +83,7 @@ Displays virus scanning statistics:
 - **Logged**: Emails stored despite detection
 - **Clean**: Emails that passed scanning
 
-See [ClamAV Virus Scanning](ClamAV-Virus-Scanning.md) for configuration.
+See [ClamAV Virus Scanning](ClamAV-Virus-Scanning) for configuration.
 
 ### Account Health Widget
 
@@ -127,6 +127,6 @@ All charts are interactive:
 
 ## Next Steps
 
-- [Configure email accounts](Email-Accounts-Setup.md)
-- [Set up retention policies](Configuration.md)
-- [Manage users](User-Management.md)
+- [Configure email accounts](Email-Accounts-Setup)
+- [Set up retention policies](Configuration)
+- [Manage users](User-Management)
