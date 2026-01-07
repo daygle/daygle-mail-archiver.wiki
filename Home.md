@@ -21,18 +21,18 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 
 ### Getting Started
 - **[Installation Guide](Installation-Guide)** – Step-by-step installation instructions
-- **[Configuration](https://github.com/daygle/daygle-mail-archiver/wiki/Configuration)** – Configuring the system
-- **[Email Accounts Setup](https://github.com/daygle/daygle-mail-archiver/wiki/Email-Accounts-Setup)** – Setting up IMAP, Gmail, and Office 365 accounts
+- **[Configuration](Configuration)** – Configuring the system
+- **[Email Accounts Setup](Email-Accounts-Setup)** – Setting up IMAP, Gmail, and Office 365 accounts
 
 ### User Guides
-- **[User Management](https://github.com/daygle/daygle-mail-archiver/wiki/User-Management)** – Managing users and roles
-- **[Dashboard Customization](https://github.com/daygle/daygle-mail-archiver/wiki/Dashboard-Customization)** – Customizing your dashboard layout
-- **[Backup and Restore](https://github.com/daygle/daygle-mail-archiver/wiki/Backup-and-Restore)** – Backing up and restoring data
-- **[ClamAV Virus Scanning](https://github.com/daygle/daygle-mail-archiver/wiki/ClamAV-Virus-Scanning)** – Configuring virus scanning
+- **[User Management](User-Management)** – Managing users and roles
+- **[Dashboard Customization](Dashboard-Customization)** – Customizing your dashboard layout
+- **[Backup and Restore](Backup-and-Restore)** – Backing up and restoring data
+- **[ClamAV Virus Scanning](ClamAV-Virus-Scanning)** – Configuring virus scanning
 
 ### Reference
-- **[Troubleshooting](https://github.com/daygle/daygle-mail-archiver/wiki/Troubleshooting)** – Common issues and solutions
-- **[Security Notes](https://github.com/daygle/daygle-mail-archiver/wiki/Security-Notes)** – Security best practices
+- **[Troubleshooting](Troubleshooting)** – Common issues and solutions
+- **[Security Notes](Security-Notes)** – Security best practices
 
 ## Quick Links
 
@@ -43,7 +43,7 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 ## Support
 
 For additional help or questions:
-- Check the [Troubleshooting](https://github.com/daygle/daygle-mail-archiver/wiki/Troubleshooting) guide
+- Check the [Troubleshooting](Troubleshooting) guide
 - Review existing [GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)
 - Create a new issue if you find a bug or need help
 
