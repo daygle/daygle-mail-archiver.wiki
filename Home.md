@@ -20,7 +20,7 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 ## Documentation
 
 ### Getting Started
-- **[Installation Guide](https://github.com/daygle/daygle-mail-archiver/wiki/Installation-Guide)** – Step-by-step installation instructions
+- **[Installation Guide](Installation-Guide)** – Step-by-step installation instructions
 - **[Configuration](https://github.com/daygle/daygle-mail-archiver/wiki/Configuration)** – Configuring the system
 - **[Email Accounts Setup](https://github.com/daygle/daygle-mail-archiver/wiki/Email-Accounts-Setup)** – Setting up IMAP, Gmail, and Office 365 accounts
 
