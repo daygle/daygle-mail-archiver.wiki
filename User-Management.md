@@ -132,6 +132,6 @@ View audit logs by navigating to **Logs** in the sidebar.
 
 ## Next Steps
 
-- [Customize your dashboard](Dashboard-Customization.md)
-- [Configure global settings](Configuration.md)
-- [View audit logs](Troubleshooting.md)
+- [Customize your dashboard](Dashboard-Customization)
+- [Configure global settings](Configuration)
+- [View audit logs](Troubleshooting)
