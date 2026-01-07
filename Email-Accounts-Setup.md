@@ -162,7 +162,7 @@ Before saving, always click **Test Connection** to verify:
 - Authentication
 - Folder access
 
-Common test errors and solutions are covered in [Troubleshooting](Troubleshooting.md).
+Common test errors and solutions are covered in [Troubleshooting](Troubleshooting).
 
 ## Best Practices
 
@@ -198,6 +198,6 @@ Temporarily disable without deleting:
 
 ## Next Steps
 
-- [Configure retention policies](Configuration.md#retention-policies)
-- [Monitor worker status](Troubleshooting.md#worker-not-fetching-emails)
-- [Set up virus scanning](ClamAV-Virus-Scanning.md)
+- [Configure retention policies](Configuration#retention-policies)
+- [Monitor worker status](Troubleshooting#worker-not-fetching-emails)
+- [Set up virus scanning](ClamAV-Virus-Scanning)
