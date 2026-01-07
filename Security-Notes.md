@@ -249,7 +249,7 @@ Watch for:
 
 ### Virus Scanning Security
 
-See [ClamAV Virus Scanning](ClamAV-Virus-Scanning.md) for:
+See [ClamAV Virus Scanning](ClamAV-Virus-Scanning) for:
 - Enabling virus scanning
 - Configuring actions for infected emails
 - Managing quarantined emails
@@ -302,6 +302,6 @@ If you discover a security vulnerability:
 
 ## Next Steps
 
-- [Configure virus scanning](ClamAV-Virus-Scanning.md)
-- [Set up backups](Backup-and-Restore.md)
-- [Manage users](User-Management.md)
+- [Configure virus scanning](ClamAV-Virus-Scanning)
+- [Set up backups](Backup-and-Restore)
+- [Manage users](User-Management)
