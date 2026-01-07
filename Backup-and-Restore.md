@@ -135,7 +135,7 @@ Similar commands work with:
 
 ### Full System Recovery
 
-1. **Install fresh system** following [Installation Guide](https://github.com/daygle/daygle-mail-archiver/wiki/Installation-Guide)
+1. **Install fresh system** following [Installation Guide](Installation-Guide)
 2. **Restore configuration**:
    ```bash
    cp backup_daygle_mail_archiver.conf daygle_mail_archiver.conf
