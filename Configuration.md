@@ -95,7 +95,7 @@ Configure virus scanning behavior:
    - **Reject**: Do not store infected emails
    - **Log Only**: Store all emails, log detections
 
-See [ClamAV Virus Scanning](ClamAV-Virus-Scanning.md) for detailed setup.
+See [ClamAV Virus Scanning](https://github.com/daygle/daygle-mail-archiver/wiki/ClamAV-Virus-Scanning) for detailed setup.
 
 ## Environment Variables
 
@@ -195,6 +195,6 @@ To use an external PostgreSQL database:
 
 ## Next Steps
 
-- [Set up email accounts](Email-Accounts-Setup.md)
-- [Configure virus scanning](ClamAV-Virus-Scanning.md)
+- [Set up email accounts](Email-Accounts-Setup)
+- [Configure virus scanning](ClamAV-Virus-Scanning)
 - [Set up retention policies](#retention-policies)
