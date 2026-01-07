@@ -201,6 +201,6 @@ If you're getting too many false positives:
 5. **Review quarantined emails** periodically
 6. **Keep Docker images updated** for latest ClamAV version
 
-- Check the [Troubleshooting](https://github.com/daygle/daygle-mail-archiver/wiki/Troubleshooting) guide
+- Check the [Troubleshooting](Troubleshooting) guide
 - Review existing [GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)
 - Create a new issue if you find a bug or need help
