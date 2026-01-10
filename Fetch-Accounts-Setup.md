@@ -59,4 +59,3 @@ The Fetch Accounts page lets you configure sources the worker will poll for mess
 ---
 
 See also: [Emails](Emails), [Quarantine](Quarantine), and [Global Settings](Global-Settings).
-```

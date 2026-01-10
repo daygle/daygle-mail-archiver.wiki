@@ -1,4 +1,3 @@
-```markdown
 # Global Settings
 
 This page documents global system settings available in Daygle Mail Archiver and how to configure them via the web UI and the configuration file.
@@ -64,4 +63,3 @@ You may set these options in `daygle_mail_archiver.conf` or environment variable
 ---
 
 See also: [Updating](Updating), [Quarantine](Quarantine), [Fetch Accounts](Fetch-Accounts-Setup)
-```

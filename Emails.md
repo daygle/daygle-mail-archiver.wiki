@@ -71,5 +71,3 @@ Roles and permissions are configurable via the Roles UI (see `Roles-and-Permissi
 - Use quarantine for suspected malicious emails rather than immediate deletion.
 - Regularly review deletion statistics on the Dashboard before changing retention settings.
 - Limit `delete_emails` and server-delete permissions to trusted operator roles.
-
----
