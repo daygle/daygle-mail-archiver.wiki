@@ -1,4 +1,3 @@
-```markdown
 # Emails (Archive) Page
 
 This page documents the Emails UI and how email records are stored, searched, exported, quarantined, and deleted.
@@ -74,6 +73,3 @@ Roles and permissions are configurable via the Roles UI (see `Roles-and-Permissi
 - Limit `delete_emails` and server-delete permissions to trusted operator roles.
 
 ---
-
-If you'd like, I can add a short in-app help card linking to this page on the Emails help section or add an example of the API endpoints for automation.
-```

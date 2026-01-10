@@ -1,4 +1,3 @@
-```markdown
 # Roles & Permissions
 
 This document explains the built-in permissions model, the default roles shipped with Daygle Mail Archiver, and how to manage custom roles.
@@ -51,11 +50,3 @@ When creating or editing a user you can assign one or more roles. The applicatio
 - Grant the `Administrator` role sparingly.
 - Create narrowly-scoped roles for regular operational tasks (e.g., `email_retention_admin`, `quarantine_manager`) rather than granting broad permissions.
 - Audit role membership regularly and use read-only roles for auditors and external reviewers.
-
-## Suggested Documentation Improvements
-
-- Add a UI help tooltip listing what each permission controls.
-- Provide an export of current role-permission assignments for audits.
-
-If you want, I can add a short page that programmatically lists current permissions and roles from the database for inclusion in the wiki.
-```

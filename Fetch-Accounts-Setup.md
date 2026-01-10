@@ -1,4 +1,3 @@
-```markdown
 # Fetch Accounts Setup
 
 Learn how to configure fetch accounts (IMAP, Gmail API, Office 365) used by Daygle Mail Archiver to fetch and archive email.

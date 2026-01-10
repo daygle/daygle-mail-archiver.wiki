@@ -1,4 +1,3 @@
-```markdown
 # Updating Daygle Mail Archiver
 
 This page documents the recommended process for updating Daygle Mail Archiver, what the included `update.sh` script does, and safety precautions (backups, rollback tips).

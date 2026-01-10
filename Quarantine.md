@@ -1,4 +1,3 @@
-```markdown
 # Quarantine Management
 
 This page describes how the application's quarantine system works, administrator actions, retention, and security considerations.
@@ -60,8 +59,3 @@ Actions (Read-only / limited users):
 
 - If a quarantined item cannot be released due to corrupted raw bytes, check the `compressed` flag and attempt decompression routines, or restore from backup.
 - If automatic cleanup does not run, verify the worker is running and check the worker logs for errors related to quarantine cleanup.
-
----
-
-Would you like me to add a small Quarantine management help card to the in-app `help.html` linking to this page? If so I can patch `api/templates/help.html` to add the link.
-```

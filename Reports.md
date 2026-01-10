@@ -1,4 +1,3 @@
-```markdown
 # Reports
 
 This page documents the reporting and analytics features available in Daygle Mail Archiver: built-in reports, data sources, export options, permissions, and tips for custom reporting.
@@ -67,8 +66,3 @@ Ensure roles that need reporting access have the appropriate permissions assigne
 
 - You can add custom SQL views or materialized views to accelerate complex reports and then expose them through the UI or external scripts.
 - Consider adding a scheduled job or worker task to pre-compute heavy reports into summary tables for faster UI rendering.
-
----
-
-Would you like me to add example SQL queries for the most common reports (email volume, account activity, deletions) into this wiki page? I can add export-ready queries if helpful.
-```
