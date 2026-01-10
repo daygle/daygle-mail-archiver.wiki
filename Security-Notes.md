@@ -116,9 +116,14 @@ Enforce strong passwords:
 
 #### Role-Based Access
 
-- Use **Read Only** role for users who only need to view emails
-- Grant **Administrator** role sparingly
-- Regularly audit user accounts
+- Roles are permission-driven and configurable. The system ships with several default system roles (`administrator`, `read_only`, `email_manager`, `auditor`, `user_manager`) but administrators can create custom roles and assign granular permissions.
+- Users may be assigned one or more roles (the UI stores role assignments in `user_roles`). Permission checks are performed against the permissions granted to those roles (e.g. `view_emails`, `manage_quarantine`, `manage_users`).
+- A legacy `users.role` text field exists for backward compatibility; the application will still fall back to this for simple checks (e.g. `administrator` or `read_only`) if no role assignments exist, but you should prefer assigning roles via the UI so permissions are evaluated consistently.
+- Recommended practices:
+  - Assign the minimum set of permissions required for a user's duties (principle of least privilege).
+  - Use `read_only` or `auditor` roles for reviewers and external auditors.
+  - Use `user_manager` for administrators who should manage accounts and roles, rather than granting full `administrator` rights.
+  - Audit role membership regularly and remove unnecessary permissions.
 
 #### Account Management
 
@@ -169,7 +174,7 @@ Protect accordingly:
 - Keep Client Secret secure
 - Set expiration dates for secrets
 - Monitor Azure AD sign-in logs
-- Use admin consent for organization-wide deployment
+- Use admin consent for organisation-wide deployment
 
 ### Container Security
 
@@ -299,6 +304,17 @@ If you discover a security vulnerability:
 2. Email security concerns to the maintainers
 3. Include detailed description and reproduction steps
 4. Allow time for patch development before disclosure
+
+## Quarantine Encryption (ClamAV)
+
+- The application supports optional encryption of quarantined raw email data using a dedicated Fernet key: `CLAMAV_QUARANTINE_KEY`.
+- Configuration:
+  - Enable encryption by setting the `clamav_quarantine_encrypt` setting to `true` (in the database `settings` table) and providing the key via environment or `daygle_mail_archiver.conf` (`CLAMAV_QUARANTINE_KEY`).
+  - Example key entry exists in `daygle_mail_archiver.conf.example` and `docker-compose.yml` maps the variable if provided.
+- Security guidance:
+  - Use a dedicated key for quarantine data; do **not** reuse the `IMAP_PASSWORD_KEY` (the code intentionally does not fall back to the IMAP key).
+  - Rotating the quarantine key will render previously encrypted items unreadable unless re-encrypted or the previous key retained during migration.
+  - Quarantined raw data is included in database backups — ensure backups are encrypted and access-controlled.
 
 ## Next Steps
 

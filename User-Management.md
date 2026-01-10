@@ -2,23 +2,18 @@
 
 Learn how to manage users and configure role-based access control.
 
-## User Roles
+## User Roles and Permissions
 
-Daygle Mail Archiver supports two user roles:
+Daygle Mail Archiver supports a flexible role-based access control system with granular permissions. The system ships with several default roles and allows administrators to create custom roles with selected permissions.
 
-### Administrator
-- Full access to all features
-- Can create, edit, and delete users
-- Can modify global settings
-- Can delete emails
-- Can access all configuration options
+### Default roles (installed by default)
+- **Administrator**: Full system access including user management, settings, role management, and email deletion.
+- **Read Only**: View and search emails, view reports and quarantine; cannot modify settings or delete emails.
+- **Email Manager**: Manage email archives, quarantine, and perform export/delete operations.
+- **Auditor**: View logs, reports, and system status without the ability to modify system configuration.
+- **User Manager**: Create and manage user accounts and assign roles.
 
-### Read Only
-- View archived emails only
-- Search and filter emails
-- Download emails in EML format
-- Cannot modify settings or delete emails
-- Limited to viewing permissions
+The exact set of permissions for each default role can be reviewed and changed by administrators via the Roles management UI.
 
 ## Creating Users
 
@@ -37,16 +32,22 @@ The first administrator account is created during initial setup through the setu
    - **Last Name**: User's last name (optional)
    - **Email**: Email address for notifications (optional)
    - **Password**: Strong password (required)
-   - **Role**: Select Administrator or Read Only
+   - **Role**: Select one or more roles to assign to the user (Administrator, Read Only, Email Manager, Auditor, User Manager, or any custom role)
    - **Account Status**: Enabled or Disabled
 5. Click **Create User**
 
 ### Password Requirements
 
 Passwords must meet the following requirements:
-- At least 8 characters long
-- Contains uppercase and lowercase letters
-- Contains at least one number
+
+## Forgot Password & Reset
+
+Users who forget their password can use the **Forgot Password** link on the login page to request a password reset. The system will send a time-limited reset token to the user's registered email address (if configured). Administrators can also reset a user's password via the User Management UI.
+
+Notes:
+- Reset tokens expire after a short time window. If you do not receive a reset email, check SMTP configuration in Global Settings.
+- Administrators cannot change their own enabled/disabled state to prevent accidental lockout.
+
 
 ## Managing Existing Users
 
@@ -56,7 +57,8 @@ Passwords must meet the following requirements:
 2. Click the **Edit** button next to a user
 3. Update user information
 4. Leave password blank to keep current password
-5. Click **Save Changes**
+5. Assign one or more roles to the user using the role selector (roles determine the user's permissions)
+6. Click **Save Changes**
 
 ### Disabling Users
 
@@ -110,7 +112,7 @@ Users can change their own password:
 - Use the Read Only role for users who only need to view emails
 - Enable two-factor authentication if available in future versions
 
-### Organization
+### Organisation
 - Use meaningful usernames (e.g., `john.doe` instead of `user1`)
 - Fill in first name, last name, and email for easy identification
 - Disable accounts instead of deleting when users leave temporarily
@@ -132,6 +134,6 @@ View audit logs by navigating to **Logs** in the sidebar.
 
 ## Next Steps
 
-- [Customize your dashboard](Dashboard-Customization)
-- [Configure global settings](Configuration)
+- [Customise your dashboard](Dashboard)
+- [Configure global settings](Global-Settings)
 - [View audit logs](Troubleshooting)

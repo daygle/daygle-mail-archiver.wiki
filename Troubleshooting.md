@@ -27,7 +27,7 @@ Common issues and solutions for Daygle Mail Archiver.
 
 4. **Check credentials**:
    - IMAP: Verify username/password
-   - Gmail/O365: Re-authorize OAuth
+   - Gmail/O365: Re-authorise OAuth
 
 5. **Restart worker**:
    ```bash
@@ -87,15 +87,15 @@ Common issues and solutions for Daygle Mail Archiver.
    docker compose exec db psql -U daygle_mail_archiver -c "SELECT 1"
    ```
 
-### OAuth Authorization Fails
+### OAuth Authorisation Fails
 
-**Symptoms**: Gmail or Office 365 OAuth authorization fails.
+**Symptoms**: Gmail or Office 365 OAuth authorisation fails.
 
 **Solutions for Gmail**:
 
 1. **Verify redirect URI** in Google Cloud Console:
-   - Must be: `http://localhost:8000/oauth/gmail/callback`
-   - Or match your actual domain
+   - The application uses a per-account callback path; ensure the registered redirect URI matches the app host and path the app will generate (example for local testing): `http://localhost:8000/oauth/gmail/callback/{account_id}`
+   - Or register a base redirect and ensure Google allows the exact path your app generates for your domain
 
 2. **Check API is enabled**:
    - Gmail API must be enabled in Google Cloud Console
@@ -109,7 +109,7 @@ Common issues and solutions for Daygle Mail Archiver.
 **Solutions for Office 365**:
 
 1. **Verify redirect URI** in Azure AD:
-   - Must match actual callback URL
+   - The callback path used by the application is `/oauth/o365/callback/{account_id}` — ensure the registered redirect URI matches the app host and exact path
 
 2. **Check API permissions**:
    - `Mail.Read` permission required
@@ -218,7 +218,7 @@ See [ClamAV Virus Scanning](ClamAV-Virus-Scanning#troubleshooting) for virus sca
    htop
    ```
 
-2. **Optimize database**:
+2. **Optimise database**:
    ```bash
    docker compose exec db psql -U daygle_mail_archiver daygle_mail_archiver -c "VACUUM ANALYZE"
    ```
@@ -301,6 +301,6 @@ docker compose exec db psql -U daygle_mail_archiver daygle_mail_archiver
 
 ## Next Steps
 
-- [Check configuration](Configuration)
+- [Check configuration](Installation-Guide)
 - [Review security notes](Security-Notes)
 - [Contact support via GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)

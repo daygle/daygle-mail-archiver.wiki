@@ -65,10 +65,16 @@ docker compose logs clamav
 
 ### Virus Definition Updates
 
-ClamAV automatically updates virus definitions daily. To manually update:
+The ClamAV container typically runs `freshclam` to keep virus definitions up-to-date, but the schedule depends on the container image and environment. If you need to force an update or suspect definitions are stale, run:
 
 ```bash
 docker compose exec clamav freshclam
+```
+
+If updates fail or appear out-of-date, check the ClamAV logs for errors:
+
+```bash
+docker compose logs clamav
 ```
 
 ### Resource Requirements
@@ -91,11 +97,13 @@ The **ClamAV Virus Scanning** widget on the dashboard shows:
 
 ### Viewing Quarantined Emails
 
-1. Navigate to **Emails**
-2. Check the virus scan column (shield icon)
-3. Red badge indicates infected email
-4. Click on email to view details
-5. Virus name and scan timestamp shown
+Quarantined messages are shown on the dedicated **Quarantine** page (not the general `Emails` list). To review quarantined messages:
+
+1. Open the sidebar and click **Quarantine** (or visit `/quarantine`).
+2. Use the search & filter card to search by subject, sender, or virus name.
+3. The table lists quarantined entries with columns for **Virus** and **Quarantined At**.
+4. Click **View** on a row to see the quarantined message details (virus name, scan timestamp, reason).
+5. Administrator users can restore or permanently delete quarantined items using the actions on the Quarantine page.
 
 ### Email Details
 
@@ -204,3 +212,24 @@ If you're getting too many false positives:
 - Check the [Troubleshooting](Troubleshooting) guide
 - Review existing [GitHub Issues](https://github.com/daygle/daygle-mail-archiver/issues)
 - Create a new issue if you find a bug or need help
+
+## Implementation Notes (repo)
+
+- Default settings (see `db/schema.sql`):
+   - `clamav_action` = `quarantine`
+   - `clamav_quarantine_in_db` = `true`
+   - `clamav_quarantine_retention_days` = `90`
+   - `clamav_quarantine_encrypt` = `false`
+
+- Worker behaviour and storage:
+   - The worker (`worker/src/worker.py`) invokes the ClamAV scanner (`worker/src/clamav_scanner.py`) and writes quarantined raw message bytes into the `quarantined_emails` table with the `compressed` flag set.
+   - If `clamav_quarantine_encrypt` is `true` and a `CLAMAV_QUARANTINE_KEY` is configured, the worker encrypts raw quarantined bytes with Fernet before storing them.
+   - The worker sets `expires_at` using `clamav_quarantine_retention_days` and purges expired quarantine rows automatically; purge may also remove the original message from the source mail server when the global `retention_delete_from_mail_server` setting is enabled and supported for the account.
+
+## Important Notes
+
+- Quarantine encryption uses a dedicated Fernet key `CLAMAV_QUARANTINE_KEY` (see `daygle_mail_archiver.conf.example` and `docker-compose.yml`). The application deliberately does NOT fall back to the IMAP password key — do **not** reuse `IMAP_PASSWORD_KEY` for quarantine encryption.
+- Rotating `CLAMAV_QUARANTINE_KEY` will make previously encrypted quarantined items unreadable unless you re-encrypt them with the new key or retain the previous key for migration.
+- Quarantined raw data is included in database backups created by `./scripts/backup_restore.sh backup`. Ensure backups are encrypted and stored securely.
+
+For implementation details, see `worker/src/clamav_scanner.py`, `worker/src/security.py`, and `worker/src/worker.py` in the repository.

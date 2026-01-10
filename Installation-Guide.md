@@ -62,7 +62,7 @@ Create your configuration file from the example:
 cp daygle_mail_archiver.conf.example daygle_mail_archiver.conf
 ```
 
-Edit `daygle_mail_archiver.conf` with your settings. See the [Configuration](Configuration) guide for detailed information.
+Edit `daygle_mail_archiver.conf` with your settings. See the [Global Settings](Global-Settings) and [Fetch Accounts](Fetch-Accounts-Setup) pages for examples and UI configuration.
 
 **Important:** You must change the default security values in production!
 
@@ -107,10 +107,17 @@ docker compose logs clamav
 ## Post-Installation
 
 After installation, you may want to:
-- [Set up email accounts](Email-Accounts-Setup) to start archiving
-- [Configure retention policies](Configuration#retention-policies)
+ - [Set up fetch accounts](Fetch-Accounts-Setup) to start archiving
+- [Configure retention policies](Global-Settings)
 - [Set up additional users](User-Management)
 - [Configure ClamAV virus scanning](ClamAV-Virus-Scanning)
+
+If you plan to use Gmail or Office 365 OAuth for account access, register the application's callback URLs in the provider consoles. For local testing use:
+
+- Gmail callback example: `http://localhost:8000/oauth/gmail/callback/{account_id}`
+- Office 365 callback example: `http://localhost:8000/oauth/o365/callback/{account_id}`
+
+See [OAuth Integration](OAuth-Integration) for details and security recommendations.
 
 ## Updating the System
 
@@ -118,11 +125,7 @@ To update Daygle Mail Archiver to the latest version:
 
 ### Check for Updates
 
-From the dashboard:
-1. Click the notification banner if updates are available
-2. Or check manually in the system
-
-From the command line:
+Update checks are not performed from the web UI. To check for updates, use the provided update script from the command line:
 
 ```bash
 ./update.sh --check
@@ -141,11 +144,19 @@ From the command line:
 ./update.sh --no-restart
 ```
 
-The update script will:
-- Create an automatic backup
-- Pull the latest code
-- Update Docker images
-- Restart containers
+Important: the update script does NOT create a full database backup.
+
+Before running an update, create a backup of your database and configuration manually:
+
+```bash
+./scripts/backup_restore.sh backup
+```
+
+The update script performs repository and container updates and will:
+- Save local changes to a diff file and preserve them
+- Fetch and merge the latest code
+- Pull Docker images and build containers
+- Restart containers (unless `--no-restart` is used)
 
 ## Architecture
 
@@ -154,7 +165,7 @@ The Daygle Mail Archiver consists of four main components:
 1. **PostgreSQL Database** (`db`): Stores emails, accounts, users, and settings
    - Emails stored as compressed RFC822 format
    - Full-text search indexing
-   - Automatic schema initialization
+   - Automatic schema initialisation
 
 2. **FastAPI Web Application** (`api`): Web UI and REST API
    - Port 8000
@@ -173,6 +184,6 @@ The Daygle Mail Archiver consists of four main components:
 
 ## Next Steps
 
-- [Configure the system](Configuration)
-- [Set up email accounts](Email-Accounts-Setup)
+- [Configure the system](Global-Settings)
+- [Set up fetch accounts](Fetch-Accounts-Setup)
 - [Manage users](User-Management)

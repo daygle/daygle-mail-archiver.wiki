@@ -20,16 +20,18 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 ## Documentation
 
 ### Getting Started
-- **[Installation Guide](Installation-Guide)** – Step-by-step installation instructions
-- **[Configuration](Configuration)** – Configuring the system
-- **[Email Accounts Setup](Email-Accounts-Setup)** – Setting up IMAP, Gmail, and Office 365 accounts
+- **[Installation Guide](Installation-Guide)** – Step-by-step installation and configuration
+- **[Fetch Accounts](Fetch-Accounts-Setup)** – Setting up IMAP, Gmail, and Office 365 accounts
+ - **[Dashboard](Dashboard)** – Overview, widgets, and customisation
+ - **[Reports & Analytics](Reports)** – Exportable reports and analytics
+ - **[OAuth Integration](OAuth-Integration)** – Gmail and Office 365 OAuth setup
 
 ### User Guides
-- **[User Management](User-Management)** – Managing users and roles
-- **[Dashboard Customization](Dashboard-Customization)** – Customizing your dashboard layout
-- **[Backup and Restore](Backup-and-Restore)** – Backing up and restoring data
-- **[ClamAV Virus Scanning](ClamAV-Virus-Scanning)** – Configuring virus scanning
+ - **[Dashboard](Dashboard)** – Customising and managing widgets
+ - **[Quarantine](Quarantine)** – Managing quarantined emails
+ - **[Emails](Emails)** – Email viewer, download, and deletion modes
 
+- **[Dashboard](Dashboard)** – Overview, widgets, and customisation
 ### Reference
 - **[Troubleshooting](Troubleshooting)** – Common issues and solutions
 - **[Security Notes](Security-Notes)** – Security best practices
