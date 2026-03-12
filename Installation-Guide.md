@@ -50,7 +50,7 @@ Before you begin, ensure you have the following installed:
 
 ```bash
 cd /opt/
-git clone https://gitlab.com/daygle/daygle-mail-archiver.git
+git clone https://github.com/daygle/daygle-mail-archiver.git
 cd daygle-mail-archiver
 ```
 
