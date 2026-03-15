@@ -6,10 +6,10 @@ For per-user notification preferences (timezone, language, theme, and whether a 
 
 ## Key files and endpoints
 
-- `worker/src/worker.py`, `worker/src/clamav_scanner.py` — worker-side alert creation
-- `api/src/routes/alerts.py` — alerts list, acknowledge, and unacknowledged count endpoints
-- `api/src/routes/alert_management.py` — trigger/severity management endpoints
-- `db/schema.sql` — `alerts` and `alert_triggers` tables
+- `worker/src/worker.py`, `worker/src/clamav_scanner.py` - worker-side alert creation
+- `api/src/routes/alerts.py` - alerts list, acknowledge, and unacknowledged count endpoints
+- `api/src/routes/alert_management.py` - trigger/severity management endpoints
+- `db/schema.sql` - `alerts` and `alert_triggers` tables
 
 ## Behavior
 
@@ -20,5 +20,5 @@ For per-user notification preferences (timezone, language, theme, and whether a 
 
 ## UI pages
 
-- **Alerts** (`/alerts`) — alert list with acknowledge actions
-- **Alert Management** (`/alert-management`) — trigger and severity configuration
+- **Alerts** (`/alerts`) - alert list with acknowledge actions
+- **Alert Management** (`/alert-management`) - trigger and severity configuration
