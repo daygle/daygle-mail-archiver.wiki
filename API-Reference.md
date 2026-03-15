@@ -2,10 +2,6 @@
 
 This page summarizes notable web and API endpoints implemented under `api/src/routes`.
 
-# API Reference
-
-This page summarizes notable web and API endpoints implemented under `api/src/routes`.
-
 ## Dashboard
 - `GET /dashboard` — web dashboard page
 - `GET /api/dashboard/stats` — JSON: overall dashboard statistics

@@ -138,10 +138,10 @@ Update checks are not performed from the web UI. To check for updates, use the p
 ./update.sh
 
 # Non-interactive update
-./update.sh --yes
+./update.sh --force
 
 # Update without restarting containers
-./update.sh --no-restart
+./update.sh --skip-start
 ```
 
 Important: the update script does NOT create a full database backup.
@@ -149,14 +149,14 @@ Important: the update script does NOT create a full database backup.
 Before running an update, create a backup of your database and configuration manually:
 
 ```bash
-./scripts/backup_restore.sh backup
+./backup_restore.sh backup
 ```
 
 The update script performs repository and container updates and will:
-- Save local changes to a diff file and preserve them
+- Attempt to preserve local tracked changes by committing before merge
 - Fetch and merge the latest code
 - Pull Docker images and build containers
-- Restart containers (unless `--no-restart` is used)
+- Restart containers (unless `--skip-start` is used)
 
 ## Architecture
 

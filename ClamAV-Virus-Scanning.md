@@ -230,6 +230,6 @@ If you're getting too many false positives:
 
 - Quarantine encryption uses a dedicated Fernet key `CLAMAV_QUARANTINE_KEY` (see `daygle_mail_archiver.conf.example` and `docker-compose.yml`). The application deliberately does NOT fall back to the IMAP password key — do **not** reuse `IMAP_PASSWORD_KEY` for quarantine encryption.
 - Rotating `CLAMAV_QUARANTINE_KEY` will make previously encrypted quarantined items unreadable unless you re-encrypt them with the new key or retain the previous key for migration.
-- Quarantined raw data is included in database backups created by `./scripts/backup_restore.sh backup`. Ensure backups are encrypted and stored securely.
+- Quarantined raw data is included in database backups created by `./backup_restore.sh backup`. Ensure backups are encrypted and stored securely.
 
 For implementation details, see `worker/src/clamav_scanner.py`, `worker/src/security.py`, and `worker/src/worker.py` in the repository.

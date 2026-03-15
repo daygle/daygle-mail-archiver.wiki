@@ -30,7 +30,8 @@ Daygle Mail Archiver is a deterministic email ingestion and archiving system des
 - **[Dashboard](Dashboard)** – Customising and managing widgets
 - **[Quarantine](Quarantine)** – Managing quarantined emails
 - **[Emails](Emails)** – Email viewer, download, and deletion modes
-- **[Dashboard](Dashboard)** – Overview, widgets, and customisation
+- **[User Settings](User-Settings)** – Personal preferences, notifications, and profile settings
+- **[Alerts](Alerts)** – Alert list and administration workflow
 
 ### Reference
 - **[Troubleshooting](Troubleshooting)** – Common issues and solutions

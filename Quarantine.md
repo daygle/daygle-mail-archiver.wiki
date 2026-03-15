@@ -46,7 +46,7 @@ Actions (Read-only / limited users):
 
 ## Backup & Restore
 
-- Quarantined emails are included in full database backups created by `./scripts/backup_restore.sh backup` (unless your backup process excludes large binary fields). Encrypt and store backups securely as they contain potentially sensitive content.
+- Quarantined emails are included in full database backups created by `./backup_restore.sh backup` (unless your backup process excludes large binary fields). Encrypt and store backups securely as they contain potentially sensitive content.
 - To restore quarantined items, use the backup restore process documented in the Backup and Restore wiki page.
 
 ## Security & Operational Notes

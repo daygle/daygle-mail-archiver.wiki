@@ -26,6 +26,20 @@ Key implementation references:
 
 - Users with the `export_emails` permission can download the original message as an RFC822 `.eml` file via the download endpoint (`/emails/{id}/download`).
 
+## Bulk Import / Export
+
+- Users with the `import_emails` permission can open **Emails -> Import/Export** (`/emails/import-export`).
+- Supported upload formats are `.eml`, `.mbox`/`.mbx`, and `.zip` archives containing those formats.
+- Imported messages are assigned to the selected fetch account source and folder.
+- Imported emails are scanned with ClamAV when scanning is enabled; infected imports are rejected and logged.
+
+Typical workflow:
+
+1. Open **Emails -> Import/Export**.
+2. Select one or more files (`.eml`, `.mbox`, `.mbx`, `.zip`).
+3. Choose source account and folder.
+4. Start import and review success/error feedback.
+
 ## Quarantine
 
 - Administrators (or users with `manage_quarantine`/delete permission) can quarantine single or multiple emails from the Emails page. Quarantined items are moved to the `quarantined_emails` table and removed from the main `emails` table.

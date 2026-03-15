@@ -2,32 +2,32 @@
 
 This page describes recommended backup and restore procedures for Daygle Mail Archiver.
 
-If possible, prefer the included script at `./scripts/backup_restore.sh` — it performs a consistent backup of the PostgreSQL database and the `daygle_mail_archiver.conf` file, packages them into a single archive, and provides convenient `list`, `restore`, and `delete` operations.
+If possible, prefer the included script at `./backup_restore.sh` — it performs a consistent backup of the PostgreSQL database and the `daygle_mail_archiver.conf` file, packages them into a single archive, and provides convenient `list`, `restore`, and `delete` operations.
 
 ## Quick Start (recommended)
 
 Create a backup:
 
 ```bash
-./scripts/backup_restore.sh backup
+./backup_restore.sh backup
 ```
 
 List available backups:
 
 ```bash
-./scripts/backup_restore.sh list
+./backup_restore.sh list
 ```
 
 Restore from a backup archive:
 
 ```bash
-./scripts/backup_restore.sh restore daygle_mail_archiver_backup_20240105_120000.tar.gz
+./backup_restore.sh restore daygle_mail_archiver_backup_20240105_120000.tar.gz
 ```
 
 Delete a backup:
 
 ```bash
-./scripts/backup_restore.sh delete daygle_mail_archiver_backup_20240105_120000.tar.gz
+./backup_restore.sh delete daygle_mail_archiver_backup_20240105_120000.tar.gz
 ```
 
 Notes:
@@ -52,14 +52,14 @@ Windows notes:
 - On Windows with Docker Desktop, run the script from WSL2 or a Linux-compatible shell. Running `docker compose` from PowerShell may work, but path handling differs — using WSL2 avoids many issues.
 - You can copy backup files off the host using `docker cp` or by mapping a host directory into the container.
 
-If your environment only has the legacy `docker-compose` binary, the `./scripts/backup_restore.sh` script detects and uses it automatically.
+If your environment only has the legacy `docker-compose` binary, the `./backup_restore.sh` script detects and uses it automatically.
 
 ## Restoring Backups
 
 Preferred: use the included script:
 
 ```bash
-./scripts/backup_restore.sh restore <backup-file.tar.gz>
+./backup_restore.sh restore <backup-file.tar.gz>
 ```
 
 The script will instruct and confirm before overwriting data and will restore both the configuration file and the database.
@@ -95,7 +95,7 @@ After restoration completes, verify the system:
 ## Quarantined Items and Backups
 
  Purge behaviour: when the worker purges expired quarantined entries it may also attempt to delete the original message from the source mail server if the global `retention_delete_from_mail_server` setting is enabled and the fetch account's provider supports deletion.
-	- The backup archive produced by `./scripts/backup_restore.sh backup` contains the full database dump, including any quarantined raw email payloads stored in `quarantined_emails` (encrypted if `clamav_quarantine_encrypt` is enabled and a `CLAMAV_QUARANTINE_KEY` is configured).
+	- The backup archive produced by `./backup_restore.sh backup` contains the full database dump, including any quarantined raw email payloads stored in `quarantined_emails` (encrypted if `clamav_quarantine_encrypt` is enabled and a `CLAMAV_QUARANTINE_KEY` is configured).
 	- Because quarantined raw data can contain sensitive or infected content, ensure backups that include quarantine data are stored securely and encrypted if retained off-site.
 	- If you rely on quarantine retention to remove infected payloads from the system, remember that backups taken before the purge will still contain those items; plan backup retention and purge schedules accordingly.
 
@@ -104,7 +104,7 @@ After restoration completes, verify the system:
 Example cron job (runs at 02:00 daily):
 
 ```cron
-0 2 * * * /opt/daygle-mail-archiver/scripts/backup_restore.sh backup >> /var/log/daygle-backup.log 2>&1
+0 2 * * * /opt/daygle-mail-archiver/backup_restore.sh backup >> /var/log/daygle-backup.log 2>&1
 ```
 
 Windows Task Scheduler: create a scheduled task that runs the above command in WSL2 or a Linux-compatible shell.
@@ -123,7 +123,7 @@ You can upload the archive created by the script to S3, GCS, Azure Blob, or Back
 - Test your restore procedure on a staging system regularly
 - Store backups off-site and encrypt them if they contain sensitive keys
 - Limit access to the `./backups/` directory and any cloud storage buckets
-- Use the included `./scripts/backup_restore.sh` script where possible — it handles consistency and includes metadata
+- Use the included `./backup_restore.sh` script where possible — it handles consistency and includes metadata
 
 ## Troubleshooting
 

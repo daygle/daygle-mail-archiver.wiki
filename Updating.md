@@ -1,70 +1,75 @@
 # Updating Daygle Mail Archiver
 
-This page documents the recommended process for updating Daygle Mail Archiver, what the included `update.sh` script does, and safety precautions (backups, rollback tips).
+This page documents the recommended update workflow and the current behavior of `update.sh`.
+
+## Supported options
+
+```bash
+./update.sh --check
+./update.sh --force
+./update.sh --skip-start
+./update.sh --apply-db
+./update.sh --help
+```
 
 ## What `update.sh` does
 
-- Fetches and merges the latest code from the currently checked-out git branch (uses `git fetch` + `git merge` and attempts to preserve local changes by saving diffs and committing current state)
-- Saves local diffs to `./update_diffs/` when uncommitted changes exist
-- Pulls new Docker images via Docker Compose (`docker compose pull`)
-- Builds and starts containers (`docker compose up -d --build --remove-orphans`) with fallback to rebuilding without cache if required
-- Cleans up dangling images and optionally prunes build cache
+- Fetches and merges latest code from your current git branch.
+- Attempts to preserve local changes by committing current tracked changes before merge.
+- Pulls Docker images.
+- Rebuilds and restarts containers (`docker compose up -d --build --remove-orphans`) unless `--skip-start` is used.
+- Falls back to no-cache rebuild if a normal build fails.
+- Applies database schema updates (or only schema updates with `--apply-db`).
 
 ## What `update.sh` does NOT do
 
-- It does NOT automatically create a full PostgreSQL database backup. It saves repository diffs and commits local changes, but database state is not backed up by the script.
+- It does not create a full database backup automatically.
+- It does not write `./update_diffs/` snapshots.
 
 ## Recommended update workflow
 
-1. Review the current running state and any pending changes:
+1. Check update availability:
 
 ```bash
-# Show running containers and logs
-docker compose ps
-docker compose logs --tail=200 api
-```
-
-2. Create a full backup (database + configuration) before updating (required for safe rollback):
-
-```bash
-# Run the included backup script which contains DB dump and config
-./scripts/backup_restore.sh backup
-```
-
-3. (Optional) Pull latest repo changes and inspect differences first:
-
-```bash
-# Check remote changes without applying
 ./update.sh --check
 ```
 
-4. Apply the update (interactive):
+2. Create a full backup before applying updates:
 
 ```bash
-./update.sh
+./backup_restore.sh backup
 ```
 
-Or run non-interactive update (careful):
+3. Apply update:
 
 ```bash
+# Interactive
+./update.sh
+
+# Non-interactive
 ./update.sh --force
 ```
 
-5. If you used `--skip-start`, start containers after manual inspection:
+4. If you used `--skip-start`, start services manually:
 
 ```bash
 docker compose up -d --build --remove-orphans
 ```
 
-## Rollback strategy
+## Rollback guidance
 
-- If the update introduces regressions, restore from the backup created in step 2 using the `backup_restore.sh restore` command.
-- If only code changes need to be reverted and you haven't removed backup diffs, you may be able to use the saved diff in `./update_diffs/` to reapply custom changes.
+- Restore from backup if needed:
+
+```bash
+./backup_restore.sh restore <backup-file.tar.gz>
+```
+
+- For code-only rollback, use normal git recovery methods for your branch.
 
 ## Troubleshooting
 
-- Merge conflicts: `update.sh` will attempt to merge and may abort on conflicts — resolve conflicts manually and re-run the update.
-- Build failures: Retry with cache pruning or inspect build logs. Example commands:
+- Merge conflicts: resolve conflicts and rerun `./update.sh`.
+- Build failures:
 
 ```bash
 docker builder prune -f
@@ -72,18 +77,9 @@ docker compose build --no-cache
 docker compose up -d --remove-orphans
 ```
 
-- If containers fail to start, check logs:
+- Container start issues:
 
 ```bash
 docker compose logs api --tail=200
 docker compose logs worker --tail=200
-```
-
-## Tips
-
-- Run `./update.sh --check` regularly to monitor upstream changes
-- Keep sensitive configuration and encryption keys secure; `update.sh` does not alter `daygle_mail_archiver.conf` but you should verify configuration after updates
-- Consider performing updates during maintenance windows and notifying administrators
-
-If you want, I can add an automated backup step to `update.sh` (invoking `./scripts/backup_restore.sh backup`) — would you like that behaviour added by default or controlled via a flag like `--backup`?
 ```
